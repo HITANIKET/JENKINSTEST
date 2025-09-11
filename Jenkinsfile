@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     environment {
-        // Full path to Liquibase on Windows
         LIQUIBASE_HOME = 'C:\\Program Files\\liquibase\\liquibase.bat'
     }
 
@@ -11,22 +10,24 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/HITANIKET/JENKINSTEST.git',
-                    credentialsId: 'HITBL'  // GitHub credentials if required
+                    credentialsId: 'HITBL'
             }
         }
 
         stage('Liquibase Update') {
             steps {
+                // Even though username and password are same VALUE,
+                // we need different VARIABLE NAMES for Jenkins
                 withCredentials([usernamePassword(credentialsId: 'HITBL',
-                                                 usernameVariable: 'HITBL',
-                                                 passwordVariable: 'HITBL')]) {
+                                                 usernameVariable: 'DB_USER',
+                                                 passwordVariable: 'DB_PASS')]) {
                     bat """
                     "%LIQUIBASE_HOME%" ^
                         --driver=oracle.jdbc.OracleDriver ^
                         --url="jdbc:oracle:thin:@45.114.142.57:1525/YIPDV" ^
                         --changeLogFile=change.xml ^
-                        --username=%HITBL% ^
-                        --password=%HITBL% ^
+                        --username=%DB_USER% ^
+                        --password=%DB_PASS% ^
                         update
                     """
                 }
