@@ -18,15 +18,15 @@ pipeline {
         stage('Liquibase Update') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'HITBL',
-                                                 usernameVariable: 'DB_USER',
-                                                 passwordVariable: 'DB_PASS')]) {
+                                                 usernameVariable: 'HITBL',
+                                                 passwordVariable: 'HITBL')]) {
                     bat """
                     "%LIQUIBASE_HOME%" ^
                         --driver=oracle.jdbc.OracleDriver ^
                         --url="jdbc:oracle:thin:@45.114.142.57:1525/YIPDV" ^
                         --changeLogFile=change.xml ^
-                        --username=%DB_USER% ^
-                        --password=%DB_PASS% ^
+                        --username=%HITBL% ^
+                        --password=%HITBL% ^
                         update
                     """
                 }
