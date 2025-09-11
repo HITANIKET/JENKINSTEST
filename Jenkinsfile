@@ -23,7 +23,7 @@ pipeline {
                     bat """
                     "%LIQUIBASE_HOME%" ^
                         --driver=oracle.jdbc.OracleDriver ^
-                        --url="jdbc:oracle:thin:@45.114.142.57:1524/YIPDV" ^
+                        --url="jdbc:oracle:thin:@45.114.142.57:1525/YIPDV" ^
                         --changeLogFile=change.xml ^
                         --username=%DB_USER% ^
                         --password=%DB_PASS% ^
