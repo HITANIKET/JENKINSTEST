@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         // Full path to Liquibase on Windows
-        LIQUIBASE_HOME = 'C:\\Program Files\\Liquibase\\liquibase.bat'
+        LIQUIBASE_HOME = 'C:\\Program Files\\liquibase\\liquibase.bat'
     }
 
     stages {
