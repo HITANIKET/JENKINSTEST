@@ -4,7 +4,7 @@ pipeline {
     environment {
         LIQUIBASE_HOME = 'C:\\Program Files\\liquibase\\liquibase.bat'
         // Fixed connection string with correct port
-        DB_URL = 'jdbc:oracle:thin:@45.114.142.57:1522/YIPDV'
+        DB_URL = 'jdbc:oracle:thin:@45.114.142.57:1522/OFSDV'
     }
 
     stages {
