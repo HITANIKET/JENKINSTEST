@@ -5,7 +5,7 @@
         http://www.liquibase.org/xml/ns/dbchangelog 
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="run-local-sql8" author="YIPBLTESTJNKS">
+    <changeSet id="run-local-sql8" author="YIPBLTESTJNKS12Sep">
         <sqlFile path="my_script1.sql" relativeToChangelogFile="true"/>
     </changeSet>
 </databaseChangeLog>
